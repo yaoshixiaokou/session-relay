@@ -167,6 +167,6 @@ test('清单、参数和技能引用完整', () => {
     }
   }
   for (const skill of manifest.contributes.skills) {
-    assert.ok(readFileSync(new URL(skill.file, import.meta.url), 'utf8').includes('plugin__local_session_relay__handoff'));
+    assert.ok(readFileSync(new URL(skill.file, import.meta.url), 'utf8').includes('plugin__yaoshixiaokou_session-relay__handoff'));
   }
 });

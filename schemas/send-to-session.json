@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "session_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$", "description": "目标会话 ID。先用 list_sessions 核实，不可猜测或把最新会话当作目标。" },
+    "message": { "type": "string", "minLength": 1, "maxLength": 28000, "description": "要投递的内容：要对方做什么、你已核实的事实、需要的产出。插件会自动加上“来自另一个 AI 会话”的标注，不要自己冒充用户。" },
+    "from_session_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$", "description": "你所在会话的 ID，便于对方回查，也用于阻止向自身投递。不能与 session_id 相同。" },
+    "hop": { "type": "integer", "minimum": 1, "maximum": 5, "default": 1, "description": "转述跳数。首次投递为 1；对方再次转述时加 1，超过 5 会被拒绝，用于避免会话之间来回自动转发。" }
+  },
+  "required": ["session_id", "message"]
+}
