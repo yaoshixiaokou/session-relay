@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sourceSessionId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$", "description": "已核实的旧会话 ID。先用 list_sessions 查找，必要时 read_history 核对；不可将最新会话直接当作当前会话，不确定时询问用户。" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 100, "description": "新会话标题，概括接续的任务" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 28000, "description": "交接摘要：用户目标与明确授权、约束、工作目录、已完成事项、关键路径、测试结果、未提交改动、阻塞和下一步。只含可向用户展示的事实，不含私密推理、密钥或未经核实结论。不要复制全部历史。" },
+    "mode": { "type": "string", "enum": ["build", "plan"], "default": "build", "description": "新会话模式。方案讨论用 plan，已明确的实施任务用 build；不能继承或开启 AUTO。" }
+  },
+  "required": ["title", "summary", "sourceSessionId"]
+}

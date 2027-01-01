@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sessionId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$", "description": "交接消息记录的来源会话 ID，或经用户确认、列表及内容核实的旧会话 ID。仅当前工作区可读。" },
+    "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 10, "description": "单页消息数量，正文每条最多返回 4000 字符，超出明确标记截断。" },
+    "before": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "继续向前读取时使用上次返回的 nextBefore；首次不传，读取最新一页。" }
+  },
+  "required": ["sessionId"]
+}
