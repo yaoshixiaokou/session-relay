@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "yaoshixiaokou",
   "repository": "https://github.com/yaoshixiaokou/session-relay",
-  "description": "顾名思义，让当前会话可以创建并打开新会话，能携带任务摘要继续工作，也可按需查看旧会话记录。",
+  "description": "让当前会话创建并打开新会话，携带任务摘要继续工作；也能读取其它会话的记录，用于回查或跟其它会话协作讨论。",
   "license": "MIT",
   "icon": "chat",
   "engines": { "pluginApi": "^1.0.0" },
